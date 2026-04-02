@@ -1,0 +1,540 @@
+{
+  "info": {
+    "_postman_id": "af6a53fa-49b7-4338-b740-9cb0405907bb",
+    "name": "API Gateway (AWS) Monitor",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "9827778",
+    "_collection_link": "https://go.postman.co/collection/2481096-af6a53fa-49b7-4338-b740-9cb0405907bb?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get Access Token -General",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "var jsonObject = JSON.parse(responseBody);",
+              "",
+              "",
+              "postman.setEnvironmentVariable(\"cas-access-token\",jsonObject.access_token);",
+              "",
+              "",
+              "postman.setGlobalVariable(\"cas-access-token\", jsonObject.access_token);",
+              "postman.setGlobalVariable(\"cas-refresh-token\", jsonObject.refresh_token);",
+              "",
+              "tests[\"Cas access token exist\"] = responseBody.has(\"access_token\");",
+              "if(responseBody.has(\"access_token\")){",
+              "   //Success",
+              "}",
+              "else {",
+              "    //failure stop all request",
+              "    console.log(\"Unable to get token\");",
+              "    console.log(jsonObject);",
+              "    postman.setNextRequest(null)",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "name": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "grant_type",
+              "value": "password",
+              "type": "text"
+            },
+            {
+              "key": "client_id",
+              "value": "{{client_id}}",
+              "type": "text"
+            },
+            {
+              "key": "username",
+              "value": "{{username}}",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "{{password}}",
+              "type": "text"
+            },
+            {
+              "key": "client_secret",
+              "value": "{{client_secret}}",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://{{api-svr}}/auth/accessToken",
+          "protocol": "https",
+          "host": [
+            "{{api-svr}}"
+          ],
+          "path": [
+            "auth",
+            "accessToken"
+          ]
+        },
+        "description": "Get access token via GAS."
+      },
+      "response": []
+    },
+    {
+      "name": "Get Requestor (validates lambda)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "tests[\"Get Requestor response String\"] = responseBody.has(\"cccEndUser\");"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{cas-access-token}}",
+            "type": "text"
+          },
+          {
+            "key": "accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://{{api-svr}}/integration_v1.0/getRequestor",
+          "protocol": "https",
+          "host": [
+            "{{api-svr}}"
+          ],
+          "path": [
+            "integration_v1.0",
+            "getRequestor"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Academic API - Get Locations",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "tests[\"Check For iso country code in result\"] = responseBody.has(\"iso_country_code\");"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{cas-access-token}}",
+            "type": "text"
+          },
+          {
+            "key": "accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "default"
+          }
+        ],
+        "url": {
+          "raw": "https://{{api-svr}}/academic_v1.0/users/locations",
+          "protocol": "https",
+          "host": [
+            "{{api-svr}}"
+          ],
+          "path": [
+            "academic_v1.0",
+            "users",
+            "locations"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Gateway_v1.0 get Locations",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "tests[\"Body matches string\"] = responseBody.has(\"iso_country_code\");"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{cas-access-token}}",
+            "type": "text"
+          },
+          {
+            "key": "accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://{{api-svr}}/gateway_v1.0/locations",
+          "protocol": "https",
+          "host": [
+            "{{api-svr}}"
+          ],
+          "path": [
+            "gateway_v1.0",
+            "locations"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Global Federated Search (GBS)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "tests[\"Body matches string\"] = responseBody.has(\"cacheId\");"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "type": "text",
+            "value": "Bearer {{cas-access-token}}"
+          },
+          {
+            "key": "accept",
+            "type": "text",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "name": "Content-Type",
+            "type": "text",
+            "value": "application/json"
+          },
+          {
+            "key": "ccc-org-id",
+            "value": "c2660910-fe56-4096-a94c-6de120ec6029",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "\n{ \"datasources\": [ \"PubMed\" ], \"query\": \"symptom\", \"userName\": \"monitor_websites@copyright.com\" }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://{{api-svr}}/gbs_v1.0/query",
+          "protocol": "https",
+          "host": [
+            "{{api-svr}}"
+          ],
+          "path": [
+            "gbs_v1.0",
+            "query"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Rights_v1.0",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "tests[\"Body matches string\"] = responseBody.has(\"Moby Dick\");"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{cas-access-token}}",
+            "type": "text"
+          },
+          {
+            "key": "accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://{{api-svr}}/rights_v1.0/publications/978-84-201-0301-3/permissions?location=US",
+          "protocol": "https",
+          "host": [
+            "{{api-svr}}"
+          ],
+          "path": [
+            "rights_v1.0",
+            "publications",
+            "978-84-201-0301-3",
+            "permissions"
+          ],
+          "query": [
+            {
+              "key": "location",
+              "value": "US"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Rights_v1.0 based on Title",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "tests[\"Body matches string\"] = responseBody.has(\"resolution\");"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{cas-access-token}}",
+            "type": "text"
+          },
+          {
+            "key": "accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://{{api-svr}}/rights_v1.0/publication/permissions/search?title=NATURE&location=VN&limit=2",
+          "protocol": "https",
+          "host": [
+            "{{api-svr}}"
+          ],
+          "path": [
+            "rights_v1.0",
+            "publication",
+            "permissions",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "title",
+              "value": "NATURE"
+            },
+            {
+              "key": "location",
+              "value": "VN"
+            },
+            {
+              "key": "limit",
+              "value": "2"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "RLSCI Get Journals",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "tests[\"Check For journals\"] = responseBody.has(\"journals\");\r",
+              "  pm.test(\"Status code is 200\", function () {\r",
+              "        pm.response.to.have.status(200);\r",
+              "    });\r",
+              ""
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{cas-access-token}}",
+            "type": "text"
+          },
+          {
+            "key": "accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "default"
+          }
+        ],
+        "url": {
+          "raw": "https://{{api-svr}}/rlsc-manuscript_v2.0/publishers/ACS/journals.json ",
+          "protocol": "https",
+          "host": [
+            "{{api-svr}}"
+          ],
+          "path": [
+            "rlsc-manuscript_v2.0",
+            "publishers",
+            "ACS",
+            "journals.json "
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "XFM Get Users Orgs",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "tests[\"Body matches string\"] = responseBody.has(\"ProGlobal\");"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "type": "text",
+            "value": "Bearer {{cas-access-token}}"
+          },
+          {
+            "key": "accept",
+            "type": "text",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "name": "Content-Type",
+            "type": "text",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://{{api-svr}}/xfm_v1.0/users/organizations",
+          "protocol": "https",
+          "host": [
+            "{{api-svr}}"
+          ],
+          "path": [
+            "xfm_v1.0",
+            "users",
+            "organizations"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "XFM Get corpas",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "tests[\"Body matches string\"] = responseBody.has(\"MAIN\");"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "type": "text",
+            "value": "Bearer {{cas-access-token}}"
+          },
+          {
+            "key": "accept",
+            "type": "text",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "name": "Content-Type",
+            "type": "text",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://{{api-svr}}/xfm_v1.0/corpora",
+          "protocol": "https",
+          "host": [
+            "{{api-svr}}"
+          ],
+          "path": [
+            "xfm_v1.0",
+            "corpora"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

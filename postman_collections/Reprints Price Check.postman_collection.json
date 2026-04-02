@@ -1,0 +1,180 @@
+{
+  "info": {
+    "_postman_id": "2ef48e43-bccc-4b7b-8ef8-e1f5f33b1fb8",
+    "name": "Reprints Price Check",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "9827778",
+    "_collection_link": "https://go.postman.co/collection/9827778-2ef48e43-bccc-4b7b-8ef8-e1f5f33b1fb8?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Get Access Token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var jsonObject = JSON.parse(responseBody);",
+              "",
+              "",
+              "postman.setEnvironmentVariable(\"cas-access-token\",jsonObject.access_token);",
+              "",
+              "",
+              "postman.setGlobalVariable(\"cas-access-token\", jsonObject.access_token);",
+              "postman.setGlobalVariable(\"cas-refresh-token\", jsonObject.refresh_token);",
+              "",
+              "tests[\"Cas access token exist\"] = responseBody.has(\"access_token\");",
+              "if(responseBody.has(\"access_token\")){",
+              "   //Success",
+              "}",
+              "else {",
+              "    //failure stop all request",
+              "    console.log(\"Unable to get token\");",
+              "    console.log(jsonObject);",
+              "    postman.setNextRequest(null)",
+              "}"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "grant_type",
+              "value": "password",
+              "type": "text"
+            },
+            {
+              "key": "client_id",
+              "value": "{{client_id}}",
+              "type": "text"
+            },
+            {
+              "key": "username",
+              "value": "{{username}}",
+              "type": "text"
+            },
+            {
+              "key": "password",
+              "value": "{{password}}",
+              "type": "text"
+            },
+            {
+              "key": "client_secret",
+              "value": "{{client_secret}}",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "https://{{api-svr}}/auth/accessToken",
+          "protocol": "https",
+          "host": [
+            "{{api-svr}}"
+          ],
+          "path": [
+            "auth",
+            "accessToken"
+          ]
+        },
+        "description": "Get access token via GAS."
+      },
+      "response": []
+    },
+    {
+      "name": "Reprints - get price",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test[\"Check for object\"] = responseBody.has(\"com.copyright.rup.reprints.domain.OrderEstimate\");\r",
+              "pm.test(\"Status code is 200\", function () {\r",
+              "        pm.response.to.have.status(200);\r",
+              "    });"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{cas-access-token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"@class\":\"com.copyright.rup.reprints.domain.request.EstimateOrderRequest\",\r\n    \"color\":\"BW\",\r\n    \"cover\":\"SELF\",\r\n    \"pageCount\":\"12\",\r\n    \"orderType\":\"PRINT\",\r\n    \"printerId\":\"sheridan\",\r\n    \"extPublisherId\":\"5dce37e8-d91e-4664-9862-1e679561b316\",\r\n    \"quantity\":\"25\",\r\n    \"shipToCity\":\"Danvers\",\r\n    \"shipToCountry\":\"US\",\r\n    \"shipToZip\":\"01923\",\r\n    \"currency\":\"USD\"\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://{{api-svr}}/rprnt_v1.0/reprints/quote.json ",
+          "protocol": "https",
+          "host": [
+            "{{api-svr}}"
+          ],
+          "path": [
+            "rprnt_v1.0",
+            "reprints",
+            "quote.json "
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}
