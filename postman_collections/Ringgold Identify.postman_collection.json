@@ -1,0 +1,1340 @@
+{
+  "info": {
+    "_postman_id": "41183562-fff6-49ac-a776-3bfbf35d05da",
+    "name": "identify-api",
+    "description": "Ringgold Rest Api for Identify Database. Licensed clients can access our database using these API services to search organizations, retrieve details for a ringgold number, and all related metadata. Clients may choose to build server side applications that call our API and prepare he results to their applications. Additionally clients may build web forms with embedded javascript to call our /token + /suggest services to produce type-ahead, look-ahead, or auto-complete input fields.\n\nContact Support:\n Name: API Support\n Email: support@ringgold.com",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "9827778",
+    "_collection_link": "https://go.postman.co/collection/2481096-41183562-fff6-49ac-a776-3bfbf35d05da?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "organizations",
+      "item": [
+        {
+          "name": "{ringgold id}",
+          "item": [
+            {
+              "name": "Retrieve an organization by id.",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "pm.test(\"Body matches string\", function () {\r",
+                      "    pm.expect(pm.response.text()).to.include(\"2112\");\r",
+                      "});\r",
+                      "pm.test(\"Body matches string\", function () {\r",
+                      "    pm.expect(pm.response.text()).to.include(\"Cardiff University\");\r",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/organizations/:ringgold_id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "organizations",
+                    ":ringgold_id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "ringgold_id",
+                      "value": "2112",
+                      "description": "(Required) Numeric ID of the organization to get"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Return a single organization by it's ringgold_id",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/organizations/:ringgold_id?key=<API Key>",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "organizations",
+                        ":ringgold_id"
+                      ],
+                      "query": [
+                        {
+                          "key": "key",
+                          "value": "<API Key>"
+                        }
+                      ],
+                      "variable": [
+                        {
+                          "key": "ringgold_id",
+                          "value": "-55996137",
+                          "description": "(Required) Numeric ID of the organization to get"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "-55996137",
+                      "description": "The number of allowed requests in the current period"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "-55996137",
+                      "description": "The number of remaining requests in the current period"
+                    },
+                    {
+                      "key": "X-RateLimit-Reset",
+                      "value": "-55996137",
+                      "description": "The number of seconds left in the current period"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"ringgold_id\": -7128633,\n  \"name\": \"consequat dolore reprehenderit\",\n  \"body_type\": \"C\",\n  \"post_code\": \"non culpa proident in\",\n  \"version\": \"pariatur aliquip\",\n  \"place\": {\n    \"language\": \"in\",\n    \"formattedName\": \"aute et ipsum laboris\",\n    \"status\": \"tempor dolore mollit proident\",\n    \"name\": \"eiusmod sunt\",\n    \"name_short\": \"esse laboris\",\n    \"country_code\": \"nos\",\n    \"aalevel1\": \"dolor Excepteur dolo\",\n    \"aalevel2\": \"aliquip officia eu in velit\",\n    \"aalevel3\": \"laboris et ipsum elit ex\",\n    \"aalevel4\": \"dolor veniam eu\",\n    \"aalevel5\": \"dolor deserunt eli\",\n    \"aalevel1_short\": \"irure do\",\n    \"aalevel2_short\": \"irure laboris ex mollit do\",\n    \"aalevel3_short\": \"officia labore\",\n    \"aalevel4_short\": \"do ad laborum\",\n    \"aalevel5_short\": \"sint mollit\",\n    \"locality_name\": \"anim non nisi ea\",\n    \"longitude\": 79002881.8144939,\n    \"latitude\": -38760570.160191186\n  },\n  \"consortia_members\": [\n    {\n      \"member_ringgold_id\": 59807593,\n      \"name\": \"ipsum\"\n    },\n    {\n      \"member_ringgold_id\": 61919831,\n      \"name\": \"eu dolore sed do\"\n    }\n  ],\n  \"ips\": [\n    {\n      \"ip\": \"aute est pariatur amet sed\",\n      \"ip_low\": \"eiusmod enim\",\n      \"ip_high\": \"tempor\",\n      \"ip_int_low\": 94142814,\n      \"ip_int_high\": 65764174\n    },\n    {\n      \"ip\": \"pariatur in elit\",\n      \"ip_low\": \"ad elit Lorem laborum\",\n      \"ip_high\": \"qui enim laboris elit\",\n      \"ip_int_low\": -61622921,\n      \"ip_int_high\": -90543513\n    }\n  ],\n  \"urls\": [\n    {\n      \"url\": \"aliqua enim eiusmod dolore\",\n      \"type\": \"ad aute velit\"\n    },\n    {\n      \"url\": \"aliquip pariatur\",\n      \"type\": \"sit Exce\"\n    }\n  ],\n  \"hierarchy\": [\n    {\n      \"ringgold_id\": -68686377,\n      \"relationship\": \"ve\"\n    },\n    {\n      \"ringgold_id\": 58103278,\n      \"relationship\": \"adipisicing Ut dolor ipsum ut\"\n    }\n  ],\n  \"classifications\": [\n    {\n      \"activity_status\": \"ea\",\n      \"ama_tier\": \"ad sunt\",\n      \"economic_model\": \"voluptate nisi\",\n      \"governance\": \"elit sed in ut\",\n      \"jisc_band\": \"voluptate culpa\",\n      \"level\": \"Ut id\",\n      \"mission\": [\n        \"pariatur id in in\",\n        \"est ullamco sunt ut\"\n      ],\n      \"number_of_sites\": \"anim ut culpa nisi\",\n      \"organization\": [\n        \"amet laboris ullamco\",\n        \"reprehenderit pariatur dolore ullamco in\"\n      ],\n      \"reach\": \"est Lorem\",\n      \"rg_tier\": \"id veniam Excepteur\",\n      \"rg_type\": \"voluptate anim sit esse aliquip\",\n      \"sfj_tier\": \"sed ipsum enim laboris\",\n      \"subjects\": [\n        \"consequat reprehenderit dolor et\",\n        \"sit Ut ani\"\n      ]\n    },\n    {\n      \"activity_status\": \"sit\",\n      \"ama_tier\": \"enim ad\",\n      \"economic_model\": \"consectetur voluptate minim eu\",\n      \"governance\": \"Excepteur ut laborum\",\n      \"jisc_band\": \"elit Lorem\",\n      \"level\": \"mollit\",\n      \"mission\": [\n        \"sint ea\",\n        \"consequat\"\n      ],\n      \"number_of_sites\": \"culpa sit quis deserunt\",\n      \"organization\": [\n        \"cillum dolore sed in\",\n        \"labore dolore sint ea\"\n      ],\n      \"reach\": \"Duis\",\n      \"rg_tier\": \"amet magna\",\n      \"rg_type\": \"veniam officia ullamco cillum\",\n      \"sfj_tier\": \"qui\",\n      \"subjects\": [\n        \"id fugiat exercitation\",\n        \"laboris reprehenderit\"\n      ]\n    }\n  ],\n  \"data\": [\n    {\n      \"beds\": -43430550,\n      \"doctors\": -33791757,\n      \"hospitals\": 53124165,\n      \"libraries\": -65601261,\n      \"schools\": 56219781,\n      \"size\": -44487876,\n      \"staff\": -83044459\n    },\n    {\n      \"beds\": -69498683,\n      \"doctors\": 51969652,\n      \"hospitals\": -11529260,\n      \"libraries\": -53877099,\n      \"schools\": 1494912,\n      \"size\": -40801377,\n      \"staff\": 94612171\n    }\n  ],\n  \"identifiers\": [\n    {\n      \"athens\": \"occaecat culpa enim\",\n      \"ipeds\": \"irure quis dolore\",\n      \"isni\": \"adipisicing in nisi sint\",\n      \"nacs\": \"ea enim\",\n      \"nces\": \"magna minim nulla\",\n      \"ofr\": \"eu ad nisi\"\n    },\n    {\n      \"athens\": \"officia esse mollit eu\",\n      \"ipeds\": \"officia dolore minim veniam\",\n      \"isni\": \"sed consequat eu\",\n      \"nacs\": \"quis magna et ut dolore\",\n      \"nces\": \"laborum do\",\n      \"ofr\": \"velit dolore minim\"\n    }\n  ],\n  \"alt_names\": [\n    {\n      \"name\": \"labore pariatur incididunt\",\n      \"type\": \"nisi qui esse Excepteur in\",\n      \"post_code\": \"ad ut\",\n      \"place\": {\n        \"language\": \"dolor elit\",\n        \"formattedName\": \"exercitation sunt elit aliquip\",\n        \"status\": \"culpa Lorem quis nulla\",\n        \"name\": \"ex consectetur dolor aute\",\n        \"name_short\": \"nostrud sed\",\n        \"country_code\": \"Lorem\",\n        \"aalevel1\": \"occaecat incididunt ullamco\",\n        \"aalevel2\": \"enim eu ipsum\",\n        \"aalevel3\": \"elit dolore ut veniam\",\n        \"aalevel4\": \"enim ullamco moll\",\n        \"aalevel5\": \"amet est Excepteur\",\n        \"aalevel1_short\": \"dolore nisi deserunt\",\n        \"aalevel2_short\": \"sunt sed\",\n        \"aalevel3_short\": \"Lorem sunt culpa\",\n        \"aalevel4_short\": \"consectetur\",\n        \"aalevel5_short\": \"e\",\n        \"locality_name\": \"cupidatat\",\n        \"longitude\": 70983835.73422694,\n        \"latitude\": -2376258.341179222\n      }\n    },\n    {\n      \"name\": \"adipisicing occaecat nisi sint\",\n      \"type\": \"Excepteur cons\",\n      \"post_code\": \"sed tempor ex Duis\",\n      \"place\": {\n        \"language\": \"Duis\",\n        \"formattedName\": \"ea laborum magna reprehenderit\",\n        \"status\": \"E\",\n        \"name\": \"fugiat sunt aliqua\",\n        \"name_short\": \"sed sunt anim fugiat labore\",\n        \"country_code\": \"pariatur\",\n        \"aalevel1\": \"nulla minim\",\n        \"aalevel2\": \"in\",\n        \"aalevel3\": \"sit eiusmod veniam qui\",\n        \"aalevel4\": \"laborum dolor dolore\",\n        \"aalevel5\": \"esse ipsum\",\n        \"aalevel1_short\": \"qui laborum do est\",\n        \"aalevel2_short\": \"magna ut id\",\n        \"aalevel3_short\": \"labore quis do nisi dolore\",\n        \"aalevel4_short\": \"anim ad veniam velit consectetur\",\n        \"aalevel5_short\": \"Duis exercitation consequat adipisicing\",\n        \"locality_name\": \"incididunt id in elit\",\n        \"longitude\": 45890657.80496809,\n        \"latitude\": -56142931.777164936\n      }\n    }\n  ]\n}"
+                },
+                {
+                  "name": "The following organization record with that id exists but has not yet been approved",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/organizations/:ringgold_id?key=<API Key>",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "organizations",
+                        ":ringgold_id"
+                      ],
+                      "query": [
+                        {
+                          "key": "key",
+                          "value": "<API Key>"
+                        }
+                      ],
+                      "variable": [
+                        {
+                          "key": "ringgold_id",
+                          "value": "-55996137",
+                          "description": "(Required) Numeric ID of the organization to get"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Accepted",
+                  "code": 202,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "-55996137",
+                      "description": "The number of allowed requests in the current period"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "-55996137",
+                      "description": "The number of remaining requests in the current period"
+                    },
+                    {
+                      "key": "X-RateLimit-Reset",
+                      "value": "-55996137",
+                      "description": "The number of seconds left in the current period"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"message\": \"consequat exercitation ad commodo ex\"\n}"
+                },
+                {
+                  "name": "No record with that id could be found",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/organizations/:ringgold_id?key=<API Key>",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "organizations",
+                        ":ringgold_id"
+                      ],
+                      "query": [
+                        {
+                          "key": "key",
+                          "value": "<API Key>"
+                        }
+                      ],
+                      "variable": [
+                        {
+                          "key": "ringgold_id",
+                          "value": "-55996137",
+                          "description": "(Required) Numeric ID of the organization to get"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "text",
+                  "header": [
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "-55996137",
+                      "description": "The number of allowed requests in the current period"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "-55996137",
+                      "description": "The number of remaining requests in the current period"
+                    },
+                    {
+                      "key": "X-RateLimit-Reset",
+                      "value": "-55996137",
+                      "description": "The number of seconds left in the current period"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "text/plain"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": ""
+                }
+              ]
+            },
+            {
+              "name": "Retrieve the organization hierarchy",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\r",
+                      "    pm.response.to.have.status(200);\r",
+                      "});\r",
+                      "pm.test(\"Body matches string\", function () {\r",
+                      "    pm.expect(pm.response.text()).to.include(\"Cardiff University\");\r",
+                      "});"
+                    ],
+                    "type": "text/javascript"
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/organizations/:ringgold_id/hierarchy?out=0&full=1",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "organizations",
+                    ":ringgold_id",
+                    "hierarchy"
+                  ],
+                  "query": [
+                    {
+                      "key": "out",
+                      "value": "0",
+                      "description": "Output format. 0=brief, 1=special attributes, 2=full orgs."
+                    },
+                    {
+                      "key": "full",
+                      "value": "1",
+                      "description": "Whether to return full objects or just ringgold_ids. 0 return ringgold_ids, 1 return organization objects. (deprecated use out=)\n"
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "key": "ringgold_id",
+                      "value": "2112",
+                      "description": "(Required) Numeric ID of the organization to get"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "An array of hierarchy members",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/organizations/:ringgold_id/hierarchy?out=0&full=0&key=<API Key>",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "organizations",
+                        ":ringgold_id",
+                        "hierarchy"
+                      ],
+                      "query": [
+                        {
+                          "key": "out",
+                          "value": "0"
+                        },
+                        {
+                          "key": "full",
+                          "value": "0"
+                        },
+                        {
+                          "key": "key",
+                          "value": "<API Key>"
+                        }
+                      ],
+                      "variable": [
+                        {
+                          "key": "ringgold_id",
+                          "value": "-55996137",
+                          "description": "(Required) Numeric ID of the organization to get"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "-55996137",
+                      "description": "The number of allowed requests in the current period"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "-55996137",
+                      "description": "The number of remaining requests in the current period"
+                    },
+                    {
+                      "key": "X-RateLimit-Reset",
+                      "value": "-55996137",
+                      "description": "The number of seconds left in the current period"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"total\": -73381189,\n  \"data\": [\n    {\n      \"relationship\": \"ut magna ipsum\",\n      \"family\": -18471255,\n      \"parent\": 72081388,\n      \"member\": -65799404,\n      \"depth\": 38194767,\n      \"family_org\": {},\n      \"parent_org\": {},\n      \"member_org\": {}\n    },\n    {\n      \"relationship\": \"dolore adipisicing Excepteur\",\n      \"family\": 4911442,\n      \"parent\": -97801810,\n      \"member\": -16706778,\n      \"depth\": 95558481,\n      \"family_org\": {},\n      \"parent_org\": {},\n      \"member_org\": {}\n    }\n  ]\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "List of modified org ids within date window",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/organizations/modified",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "organizations",
+                "modified"
+              ],
+              "query": [
+                {
+                  "key": "end",
+                  "value": "",
+                  "description": "Optional end date for time window in format YYYY-MM-DD. Value is limited to the previous 30 days. If no value is specified, defaults to the current day.",
+                  "disabled": true
+                },
+                {
+                  "key": "start",
+                  "value": "",
+                  "description": "Optional starting date in format YYYY-MM-DD. Value is limited to the previous 30 days. Mutually exclusive with days parameter. If neither days or start are specified, defaults to end date minus one day.",
+                  "disabled": true
+                },
+                {
+                  "key": "days",
+                  "value": "30",
+                  "description": "Optional alternative to specifying start date, number of days previous to end date can be used instead. Mutually exclusive with start date parameter. Calculated start day is limited to previous 30 days.",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "1000",
+                  "description": "Result pagination limit results",
+                  "disabled": true
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "description": "Result pagination offset",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Returns a list of organization ids that have been modified within the date window, up to 30 days. If date window is not specified, returns ids modified since previous day. Our date is based on UTC time. 00:00 to 23:59, UTC."
+          },
+          "response": [
+            {
+              "name": "Returns a list of modified organization ids.",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/organizations/modified?end=irure aliq&start=irure aliq&days=-55996137&limit=1000&offset=0&key=<API Key>",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "organizations",
+                    "modified"
+                  ],
+                  "query": [
+                    {
+                      "key": "end",
+                      "value": "irure aliq"
+                    },
+                    {
+                      "key": "start",
+                      "value": "irure aliq"
+                    },
+                    {
+                      "key": "days",
+                      "value": "-55996137"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "1000"
+                    },
+                    {
+                      "key": "offset",
+                      "value": "0"
+                    },
+                    {
+                      "key": "key",
+                      "value": "<API Key>"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "-55996137",
+                  "description": "The number of allowed requests in the current period"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "-55996137",
+                  "description": "The number of remaining requests in the current period"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "-55996137",
+                  "description": "The number of seconds left in the current period"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"total\": 77668761,\n  \"offset\": 96990129,\n  \"limit\": 21481022,\n  \"before\": \"ipsum conseq\",\n  \"after\": \"in dolore\",\n  \"data\": [\n    {\n      \"ringgold_id\": -86415034\n    },\n    {\n      \"ringgold_id\": -36599146\n    }\n  ]\n}"
+            },
+            {
+              "name": "Malformed request",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/organizations/modified?end=irure aliq&start=irure aliq&days=-55996137&limit=1000&offset=0&key=<API Key>",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "organizations",
+                    "modified"
+                  ],
+                  "query": [
+                    {
+                      "key": "end",
+                      "value": "irure aliq"
+                    },
+                    {
+                      "key": "start",
+                      "value": "irure aliq"
+                    },
+                    {
+                      "key": "days",
+                      "value": "-55996137"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "1000"
+                    },
+                    {
+                      "key": "offset",
+                      "value": "0"
+                    },
+                    {
+                      "key": "key",
+                      "value": "<API Key>"
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "-55996137",
+                  "description": "The number of allowed requests in the current period"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "-55996137",
+                  "description": "The number of remaining requests in the current period"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "-55996137",
+                  "description": "The number of seconds left in the current period"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"sint ex culpa n\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Search for organizations",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"Body matches string\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"621877\");\r",
+                  "});\r",
+                  "pm.test(\"Body matches string\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Shri Guru Ram Rai College of Education\");\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disabledSystemHeaders": {}
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/organizations/search?limit=100&pretty=false&mode=name_url&out=2&preferLevel0=1&q=College of Education",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "organizations",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "mode",
+                  "value": "name",
+                  "description": "Search mode   * name - search names only * url - search urls only * name_url - search names and urls * isni - search isnis only\n",
+                  "disabled": true
+                },
+                {
+                  "key": "city",
+                  "value": "irure aliq",
+                  "description": "City filter",
+                  "disabled": true
+                },
+                {
+                  "key": "state",
+                  "value": "irure aliq",
+                  "description": "State filter",
+                  "disabled": true
+                },
+                {
+                  "key": "country",
+                  "value": "CA",
+                  "description": "Country filter",
+                  "disabled": true
+                },
+                {
+                  "key": "postCode",
+                  "value": "irure aliq",
+                  "description": "Post code filter",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "100"
+                },
+                {
+                  "key": "offset",
+                  "value": "0",
+                  "disabled": true
+                },
+                {
+                  "key": "ofr",
+                  "value": "0",
+                  "description": "Filter by ofr presence.   * 0 = any matching org, * 1 = only orgs with no ofr, * 2 = only orgs with ofr.\n(Deprecated in favor of hasFunderRegistryId)\n",
+                  "disabled": true
+                },
+                {
+                  "key": "hasFunderRegistryId",
+                  "value": "0",
+                  "description": "Filter by funder registry id presence.   * 0 = any matching org, * 1 = only orgs without funder registry id, * 2 = only orgs with.\n(Behaves identically to ofr parameter)\n",
+                  "disabled": true
+                },
+                {
+                  "key": "pretty",
+                  "value": "false",
+                  "description": "Pretty prints output"
+                },
+                {
+                  "key": "mode",
+                  "value": "name_url"
+                },
+                {
+                  "key": "out",
+                  "value": "2"
+                },
+                {
+                  "key": "preferLevel0",
+                  "value": "1"
+                },
+                {
+                  "key": "q",
+                  "value": "College of Education"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/organizations/search?q=irure aliq&mode=name&city=irure aliq&state=irure aliq&country=irure aliq&postCode=irure aliq&limit=100&offset=0&ofr=0&hasFunderRegistryId=0&out=0&pretty=false&preferLevel0=0&key=<API Key>",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "organizations",
+                    "search"
+                  ],
+                  "query": [
+                    {
+                      "key": "q",
+                      "value": "irure aliq"
+                    },
+                    {
+                      "key": "mode",
+                      "value": "name"
+                    },
+                    {
+                      "key": "city",
+                      "value": "irure aliq"
+                    },
+                    {
+                      "key": "state",
+                      "value": "irure aliq"
+                    },
+                    {
+                      "key": "country",
+                      "value": "irure aliq"
+                    },
+                    {
+                      "key": "postCode",
+                      "value": "irure aliq"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "100"
+                    },
+                    {
+                      "key": "offset",
+                      "value": "0"
+                    },
+                    {
+                      "key": "ofr",
+                      "value": "0"
+                    },
+                    {
+                      "key": "hasFunderRegistryId",
+                      "value": "0"
+                    },
+                    {
+                      "key": "out",
+                      "value": "0"
+                    },
+                    {
+                      "key": "pretty",
+                      "value": "false"
+                    },
+                    {
+                      "key": "preferLevel0",
+                      "value": "0"
+                    },
+                    {
+                      "key": "key",
+                      "value": "<API Key>"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "-55996137",
+                  "description": "The number of allowed requests in the current period"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "-55996137",
+                  "description": "The number of remaining requests in the current period"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "-55996137",
+                  "description": "The number of seconds left in the current period"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"total\": 9800774,\n  \"limit\": -15746457,\n  \"offset\": -66849293,\n  \"data\": [\n    {\n      \"ringgold_id\": 44210067,\n      \"name\": \"magna\",\n      \"body_type\": \"C\",\n      \"post_code\": \"Excepteur fugiat conse\",\n      \"version\": \"sed ut in\",\n      \"place\": {\n        \"language\": \"enim consequat\",\n        \"formattedName\": \"Excepteur cupidatat\",\n        \"status\": \"est in consectetur et ea\",\n        \"name\": \"pariatur voluptate\",\n        \"name_short\": \"nisi occaecat veniam\",\n        \"country_code\": \"consequat ut\",\n        \"aalevel1\": \"magna consecte\",\n        \"aalevel2\": \"cupidatat dolor proident ex\",\n        \"aalevel3\": \"Duis\",\n        \"aalevel4\": \"labore cupidatat elit quis\",\n        \"aalevel5\": \"enim nisi Ut ipsum exercitation\",\n        \"aalevel1_short\": \"elit dolor culpa\",\n        \"aalevel2_short\": \"aute ut\",\n        \"aalevel3_short\": \"occaecat\",\n        \"aalevel4_short\": \"sed adipisicing\",\n        \"aalevel5_short\": \"laborum dolore Duis anim\",\n        \"locality_name\": \"dolore incididunt con\",\n        \"longitude\": 20224435.21793735,\n        \"latitude\": 65784235.65188944\n      },\n      \"consortia_members\": [\n        {\n          \"member_ringgold_id\": 51267587,\n          \"name\": \"dolor ea\"\n        },\n        {\n          \"member_ringgold_id\": 66839311,\n          \"name\": \"occaecat cupidatat reprehenderit fugiat\"\n        }\n      ],\n      \"ips\": [\n        {\n          \"ip\": \"sit in\",\n          \"ip_low\": \"dolor occaecat in veniam\",\n          \"ip_high\": \"amet qui\",\n          \"ip_int_low\": -4527183,\n          \"ip_int_high\": -74770868\n        },\n        {\n          \"ip\": \"do l\",\n          \"ip_low\": \"minim aute enim\",\n          \"ip_high\": \"tempor quis\",\n          \"ip_int_low\": 79784954,\n          \"ip_int_high\": -73657940\n        }\n      ],\n      \"urls\": [\n        {\n          \"url\": \"commodo esse cupidatat deserunt\",\n          \"type\": \"cons\"\n        },\n        {\n          \"url\": \"ea id eu\",\n          \"type\": \"Lorem tempor ipsum esse voluptate\"\n        }\n      ],\n      \"hierarchy\": [\n        {\n          \"ringgold_id\": -27520920,\n          \"relationship\": \"esse anim in\"\n        },\n        {\n          \"ringgold_id\": 7990540,\n          \"relationship\": \"laboris do in\"\n        }\n      ],\n      \"classifications\": [\n        {\n          \"activity_status\": \"pariatur dolor voluptate reprehenderit\",\n          \"ama_tier\": \"nostrud voluptate velit dolor\",\n          \"economic_model\": \"exercitation\",\n          \"governance\": \"i\",\n          \"jisc_band\": \"commodo eiusmod\",\n          \"level\": \"qui amet\",\n          \"mission\": [\n            \"minim dolor\",\n            \"commodo exerc\"\n          ],\n          \"number_of_sites\": \"irure culpa\",\n          \"organization\": [\n            \"sunt\",\n            \"qui dolore Duis\"\n          ],\n          \"reach\": \"incididunt\",\n          \"rg_tier\": \"ullamco \",\n          \"rg_type\": \"Excepteur proident\",\n          \"sfj_tier\": \"id culpa in dolor\",\n          \"subjects\": [\n            \"ea est\",\n            \"aliqua\"\n          ]\n        },\n        {\n          \"activity_status\": \"labore enim pariatur ullamco adi\",\n          \"ama_tier\": \"id in deserunt\",\n          \"economic_model\": \"cillum culpa\",\n          \"governance\": \"deserunt id\",\n          \"jisc_band\": \"velit commodo sunt sint\",\n          \"level\": \"minim voluptate ut id\",\n          \"mission\": [\n            \"aute magna qui\",\n            \"tempor amet esse sint ullamco\"\n          ],\n          \"number_of_sites\": \"irure\",\n          \"organization\": [\n            \"eiusmod laboris deserunt in minim\",\n            \"ut Lorem\"\n          ],\n          \"reach\": \"irure\",\n          \"rg_tier\": \"in anim veniam\",\n          \"rg_type\": \"nulla\",\n          \"sfj_tier\": \"reprehenderit ullamco ad\",\n          \"subjects\": [\n            \"exercitation sunt\",\n            \"dolor magna est\"\n          ]\n        }\n      ],\n      \"data\": [\n        {\n          \"beds\": 29862352,\n          \"doctors\": 44208436,\n          \"hospitals\": 51905555,\n          \"libraries\": -90414187,\n          \"schools\": -13887377,\n          \"size\": -54805270,\n          \"staff\": -55053400\n        },\n        {\n          \"beds\": -56647131,\n          \"doctors\": 37517328,\n          \"hospitals\": 21762637,\n          \"libraries\": 18077750,\n          \"schools\": 50002604,\n          \"size\": -70577503,\n          \"staff\": -89474447\n        }\n      ],\n      \"identifiers\": [\n        {\n          \"athens\": \"aliqua\",\n          \"ipeds\": \"nisi non\",\n          \"isni\": \"de\",\n          \"nacs\": \"minim cupidatat\",\n          \"nces\": \"Excepteur velit\",\n          \"ofr\": \"cupidatat nostrud in Excepteur elit\"\n        },\n        {\n          \"athens\": \"eu\",\n          \"ipeds\": \"velit est culpa\",\n          \"isni\": \"sunt in adipisicing\",\n          \"nacs\": \"pariatur elit\",\n          \"nces\": \"eiusmod\",\n          \"ofr\": \"adipisicing ex\"\n        }\n      ],\n      \"alt_names\": [\n        {\n          \"name\": \"velit ut do\",\n          \"type\": \"minim aliquip cupidatat eu commodo\",\n          \"post_code\": \"irure labore\",\n          \"place\": {\n            \"language\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"formattedName\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"status\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"name\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"name_short\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"country_code\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel1\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel2\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel3\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel4\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel5\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel1_short\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel2_short\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel3_short\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel4_short\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel5_short\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"locality_name\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"longitude\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"latitude\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            }\n          }\n        },\n        {\n          \"name\": \"Ut eiusmod magna\",\n          \"type\": \"nostrud\",\n          \"post_code\": \"mollit non sed nisi do\",\n          \"place\": {\n            \"language\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"formattedName\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"status\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"name\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"name_short\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"country_code\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel1\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel2\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel3\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel4\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel5\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel1_short\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel2_short\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel3_short\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel4_short\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel5_short\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"locality_name\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"longitude\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"latitude\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            }\n          }\n        }\n      ]\n    },\n    {\n      \"ringgold_id\": -22117170,\n      \"name\": \"consectetur\",\n      \"body_type\": \"C\",\n      \"post_code\": \"sit velit\",\n      \"version\": \"voluptate Ut\",\n      \"place\": {\n        \"language\": \"sunt ex elit tempor\",\n        \"formattedName\": \"dolor voluptate labore aute\",\n        \"status\": \"ut amet nulla nisi ipsum\",\n        \"name\": \"velit\",\n        \"name_short\": \"minim aliquip exercitation\",\n        \"country_code\": \"ex quis\",\n        \"aalevel1\": \"dolore velit dolor\",\n        \"aalevel2\": \"\",\n        \"aalevel3\": \"in in deserunt Excepteur\",\n        \"aalevel4\": \"fugiat sit laboris\",\n        \"aalevel5\": \"anim dolore\",\n        \"aalevel1_short\": \"id\",\n        \"aalevel2_short\": \"dolor\",\n        \"aalevel3_short\": \"in velit eu adipisicing\",\n        \"aalevel4_short\": \"in proident pariatur culpa\",\n        \"aalevel5_short\": \"laboris\",\n        \"locality_name\": \"commodo ex\",\n        \"longitude\": -34941584.93531807,\n        \"latitude\": 4091923.3501726985\n      },\n      \"consortia_members\": [\n        {\n          \"member_ringgold_id\": 14839299,\n          \"name\": \"in ut in esse\"\n        },\n        {\n          \"member_ringgold_id\": 81988702,\n          \"name\": \"do sit elit ipsum\"\n        }\n      ],\n      \"ips\": [\n        {\n          \"ip\": \"Excepteur dolore\",\n          \"ip_low\": \"minim nisi fugiat\",\n          \"ip_high\": \"magna non ipsum proident\",\n          \"ip_int_low\": 83303629,\n          \"ip_int_high\": 24715088\n        },\n        {\n          \"ip\": \"deserunt fugiat enim in\",\n          \"ip_low\": \"ea ad quis commodo magna\",\n          \"ip_high\": \"ex laborum ullamco ipsum non\",\n          \"ip_int_low\": 3774736,\n          \"ip_int_high\": 40066011\n        }\n      ],\n      \"urls\": [\n        {\n          \"url\": \"velit mag\",\n          \"type\": \"ut\"\n        },\n        {\n          \"url\": \"ipsum\",\n          \"type\": \"id\"\n        }\n      ],\n      \"hierarchy\": [\n        {\n          \"ringgold_id\": 73462400,\n          \"relationship\": \"adipisicing dolor proident\"\n        },\n        {\n          \"ringgold_id\": 95256484,\n          \"relationship\": \"ipsum magna ea nisi\"\n        }\n      ],\n      \"classifications\": [\n        {\n          \"activity_status\": \"Lorem qui sit est elit\",\n          \"ama_tier\": \"proident occaecat pariatur commodo\",\n          \"economic_model\": \"magna Ut dolor in\",\n          \"governance\": \"commodo eiusmod\",\n          \"jisc_band\": \"tempor ad Lorem\",\n          \"level\": \"amet consectetur reprehenderit eiusmod\",\n          \"mission\": [\n            \"ex culpa veniam minim\",\n            \"et culpa commodo\"\n          ],\n          \"number_of_sites\": \"quis in dolore\",\n          \"organization\": [\n            \"Excepteur\",\n            \"laboris amet in\"\n          ],\n          \"reach\": \"nisi dolore\",\n          \"rg_tier\": \"id eu quis\",\n          \"rg_type\": \"et sit nisi cillum\",\n          \"sfj_tier\": \"velit aute\",\n          \"subjects\": [\n            \"aute deserunt laborum Duis\",\n            \"qui occaecat ex \"\n          ]\n        },\n        {\n          \"activity_status\": \"ea est non Excepteur quis\",\n          \"ama_tier\": \"consequat venia\",\n          \"economic_model\": \"Excepteur\",\n          \"governance\": \"in id officia\",\n          \"jisc_band\": \"ullamco non consectetur\",\n          \"level\": \"consequat cillum Lorem nostrud\",\n          \"mission\": [\n            \"ex culpa laborum ullamco\",\n            \"sit quis\"\n          ],\n          \"number_of_sites\": \"consectetur minim pariatur ut\",\n          \"organization\": [\n            \"mini\",\n            \"Lorem sed quis anim dolore\"\n          ],\n          \"reach\": \"anim occaecat in\",\n          \"rg_tier\": \"Excepteur officia veniam ut ullamco\",\n          \"rg_type\": \"et in dolore mollit\",\n          \"sfj_tier\": \"enim fugiat consectetur amet eu\",\n          \"subjects\": [\n            \"aliqua est\",\n            \"labore voluptate velit quis\"\n          ]\n        }\n      ],\n      \"data\": [\n        {\n          \"beds\": -38495669,\n          \"doctors\": -25282588,\n          \"hospitals\": 69985643,\n          \"libraries\": -75622019,\n          \"schools\": 3391867,\n          \"size\": -84506263,\n          \"staff\": 6002280\n        },\n        {\n          \"beds\": 42528440,\n          \"doctors\": -33045835,\n          \"hospitals\": -17518439,\n          \"libraries\": -75034491,\n          \"schools\": 74744444,\n          \"size\": 3081527,\n          \"staff\": -46664914\n        }\n      ],\n      \"identifiers\": [\n        {\n          \"athens\": \"do\",\n          \"ipeds\": \"mollit\",\n          \"isni\": \"nulla dolor tempor nisi exercitation\",\n          \"nacs\": \"dolo\",\n          \"nces\": \"Duis\",\n          \"ofr\": \"ut fugiat non dolore deserunt\"\n        },\n        {\n          \"athens\": \"eu et ad nisi\",\n          \"ipeds\": \"Ut voluptate qui\",\n          \"isni\": \"eiusmod Ut sint al\",\n          \"nacs\": \"do quis ea qui\",\n          \"nces\": \"re\",\n          \"ofr\": \"et laborum\"\n        }\n      ],\n      \"alt_names\": [\n        {\n          \"name\": \"u\",\n          \"type\": \"sunt\",\n          \"post_code\": \"aliqua laboris do\",\n          \"place\": {\n            \"language\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"formattedName\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"status\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"name\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"name_short\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"country_code\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel1\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel2\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel3\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel4\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel5\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel1_short\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel2_short\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel3_short\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel4_short\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel5_short\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"locality_name\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"longitude\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"latitude\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            }\n          }\n        },\n        {\n          \"name\": \"nulla e\",\n          \"type\": \"commodo sit\",\n          \"post_code\": \"vol\",\n          \"place\": {\n            \"language\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"formattedName\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"status\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"name\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"name_short\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"country_code\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel1\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel2\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel3\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel4\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel5\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel1_short\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel2_short\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel3_short\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel4_short\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"aalevel5_short\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"locality_name\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"longitude\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            },\n            \"latitude\": {\n              \"value\": \"<Error: Too many levels of nesting to fake this schema>\"\n            }\n          }\n        }\n      ]\n    }\n  ]\n}"
+            },
+            {
+              "name": "Malformed query",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/organizations/search?q=irure aliq&mode=name&city=irure aliq&state=irure aliq&country=irure aliq&postCode=irure aliq&limit=100&offset=0&ofr=0&hasFunderRegistryId=0&out=0&pretty=false&preferLevel0=0&key=<API Key>",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "organizations",
+                    "search"
+                  ],
+                  "query": [
+                    {
+                      "key": "q",
+                      "value": "irure aliq"
+                    },
+                    {
+                      "key": "mode",
+                      "value": "name"
+                    },
+                    {
+                      "key": "city",
+                      "value": "irure aliq"
+                    },
+                    {
+                      "key": "state",
+                      "value": "irure aliq"
+                    },
+                    {
+                      "key": "country",
+                      "value": "irure aliq"
+                    },
+                    {
+                      "key": "postCode",
+                      "value": "irure aliq"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "100"
+                    },
+                    {
+                      "key": "offset",
+                      "value": "0"
+                    },
+                    {
+                      "key": "ofr",
+                      "value": "0"
+                    },
+                    {
+                      "key": "hasFunderRegistryId",
+                      "value": "0"
+                    },
+                    {
+                      "key": "out",
+                      "value": "0"
+                    },
+                    {
+                      "key": "pretty",
+                      "value": "false"
+                    },
+                    {
+                      "key": "preferLevel0",
+                      "value": "0"
+                    },
+                    {
+                      "key": "key",
+                      "value": "<API Key>"
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "-55996137",
+                  "description": "The number of allowed requests in the current period"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "-55996137",
+                  "description": "The number of remaining requests in the current period"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "-55996137",
+                  "description": "The number of seconds left in the current period"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "taxonomy",
+      "item": [
+        {
+          "name": "Returns a list of taxonomies",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"Body matches string\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"19\");\r",
+                  "});\r",
+                  "pm.test(\"Body matches string\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Alt Name Types\");\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/taxonomy",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "taxonomy"
+              ]
+            },
+            "description": "Returns a list of available taxonomies"
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/taxonomy?key=<API Key>",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "taxonomy"
+                  ],
+                  "query": [
+                    {
+                      "key": "key",
+                      "value": "<API Key>"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 54093511,\n    \"name\": \"laboris\",\n    \"machine_name\": \"deserunt aliquip\",\n    \"description\": \"aliqui\"\n  },\n  {\n    \"id\": 39167602,\n    \"name\": \"ut est magna laboris proident\",\n    \"machine_name\": \"culpa amet e\",\n    \"description\": \"in aliquip ut commodo\"\n  }\n]"
+            }
+          ]
+        },
+        {
+          "name": "Returns terms data for a given taxonomy",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "pm.test(\"Body matches string\", function () {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"AB\");\r",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/taxonomy/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "taxonomy",
+                ":id"
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "19",
+                  "description": "(Required) "
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/taxonomy/:id?key=<API Key>",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "taxonomy",
+                    ":id"
+                  ],
+                  "query": [
+                    {
+                      "key": "key",
+                      "value": "<API Key>"
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "-55996137",
+                      "description": "(Required) "
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"term_id\": -47568233,\n    \"taxonomy_id\": -14950045,\n    \"name\": \"cillum ut irure fugiat magna\",\n    \"description\": \"esse do\"\n  },\n  {\n    \"term_id\": 5241892,\n    \"taxonomy_id\": -47217169,\n    \"name\": \"eu Lorem\",\n    \"description\": \"nulla\"\n  }\n]"
+            },
+            {
+              "name": "Incorrectly formatted request",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/taxonomy/:id?key=<API Key>",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "taxonomy",
+                    ":id"
+                  ],
+                  "query": [
+                    {
+                      "key": "key",
+                      "value": "<API Key>"
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "-55996137",
+                      "description": "(Required) "
+                    }
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"Expected numeric id\"\n}"
+            },
+            {
+              "name": "No taxonomy found with that id",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/taxonomy/:id?key=<API Key>",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "taxonomy",
+                    ":id"
+                  ],
+                  "query": [
+                    {
+                      "key": "key",
+                      "value": "<API Key>"
+                    }
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "-55996137",
+                      "description": "(Required) "
+                    }
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "text/plain"
+                }
+              ],
+              "cookie": [],
+              "body": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Get token for auto complete simple search with limited results",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\r",
+              "    pm.response.to.have.status(200);\r",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/token?out=0",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "token"
+          ],
+          "query": [
+            {
+              "key": "out",
+              "value": "0",
+              "description": "Return result collection type. * 0 jwt only * 1 jwt javascript\n"
+            }
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/token?out=0&key=<API Key>",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "token"
+              ],
+              "query": [
+                {
+                  "key": "out",
+                  "value": "0"
+                },
+                {
+                  "key": "key",
+                  "value": "<API Key>"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "X-RateLimit-Limit",
+              "value": "-55996137",
+              "description": "The number of allowed requests in the current period"
+            },
+            {
+              "key": "X-RateLimit-Remaining",
+              "value": "-55996137",
+              "description": "The number of remaining requests in the current period"
+            },
+            {
+              "key": "X-RateLimit-Reset",
+              "value": "-55996137",
+              "description": "The number of seconds left in the current period"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"total\": 99327764,\n  \"limit\": 48235817,\n  \"offset\": -31818114,\n  \"data\": \"nostrud qui sed\"\n}"
+        },
+        {
+          "name": "Malformed query",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/token?out=0&key=<API Key>",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "token"
+              ],
+              "query": [
+                {
+                  "key": "out",
+                  "value": "0"
+                },
+                {
+                  "key": "key",
+                  "value": "<API Key>"
+                }
+              ]
+            }
+          },
+          "status": "Bad Request",
+          "code": 400,
+          "_postman_previewlanguage": "text",
+          "header": [
+            {
+              "key": "X-RateLimit-Limit",
+              "value": "-55996137",
+              "description": "The number of allowed requests in the current period"
+            },
+            {
+              "key": "X-RateLimit-Remaining",
+              "value": "-55996137",
+              "description": "The number of remaining requests in the current period"
+            },
+            {
+              "key": "X-RateLimit-Reset",
+              "value": "-55996137",
+              "description": "The number of seconds left in the current period"
+            },
+            {
+              "key": "Content-Type",
+              "value": "text/plain"
+            }
+          ],
+          "cookie": [],
+          "body": ""
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "value",
+        "value": "APIKEY {{api_key}}",
+        "type": "string"
+      },
+      {
+        "key": "key",
+        "value": "Authorization",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.ringgold.com/rest/v29/identify",
+      "type": "string"
+    }
+  ]
+}

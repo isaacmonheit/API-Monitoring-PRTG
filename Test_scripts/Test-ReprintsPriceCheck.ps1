@@ -1,9 +1,4 @@
 # ============================================================
-# THERE IS AN ERROR:
-# The Reprints assertion string com.copyright.rup.reprints.domain.OrderEstimate is no longer in the response —
-# the API now returns reprintsCost instead. Need to figure that out
-#
-#
 # LOCAL TEST SCRIPT - Reprints Price Check collection
 # Not for PRTG deployment - run locally to validate first
 #
@@ -15,6 +10,7 @@
 
 # --- Point this at your local copy of the PRD env JSON ---
 $EnvFile = "c:\Users\imonheit\Postman_env\PRD_environment.json"
+
 
 # ============================================================
 Write-Host ""
@@ -146,7 +142,7 @@ Write-Host ""
 Write-Host "[7] Running Reprints Price Check..." -ForegroundColor Yellow
 Write-Host ""
 
-$results = @()
+$results = [System.Collections.Generic.List[hashtable]]::new()
 
 $reprintsBody = @"
 {
@@ -170,7 +166,7 @@ $reprintsUrl = "$baseUrl/rprnt_v1.0/reprints/quote.json"
 Write-Host "    Testing: Reprints - get price" -ForegroundColor Gray
 Write-Host "    URL:     $reprintsUrl" -ForegroundColor DarkGray
 Write-Host "    Method:  POST" -ForegroundColor DarkGray
-Write-Host "    Assert:  Status 200 AND body contains 'com.copyright.rup.reprints.domain.OrderEstimate'" -ForegroundColor DarkGray
+Write-Host "    Assert:  Status 200 AND body contains 'reprintsCost'" -ForegroundColor DarkGray
 Write-Host ""
 
 try {
@@ -196,7 +192,7 @@ try {
 
     Write-Host "    Status code: $statusCode" -ForegroundColor $(if ($statusCode -eq 200) { "Green" } else { "Red" })
 
-    $assertString = "com.copyright.rup.reprints.domain.OrderEstimate"
+    $assertString = "reprintsCost"
     $stringFound  = $bodyText -like "*$assertString*"
 
     if ($stringFound) {
@@ -208,19 +204,19 @@ try {
     }
 
     if ($statusCode -eq 200 -and $stringFound) {
-        $results += @{ Name = "Reprints - get price"; Result = "PASS"; Note = "Status 200, body assertion passed" }
+        $results.Add(@{ Name = "Reprints - get price"; Result = "PASS"; Note = "Status 200, body assertion passed" })
     }
     else {
         $note = @()
         if ($statusCode -ne 200)  { $note += "Status was $statusCode (expected 200)" }
         if (-not $stringFound)    { $note += "Missing '$assertString'" }
-        $results += @{ Name = "Reprints - get price"; Result = "FAIL"; Note = ($note -join "; ") }
+        $results.Add(@{ Name = "Reprints - get price"; Result = "FAIL"; Note = ($note -join "; ") })
     }
 }
 catch {
     Write-Host "    FAIL: Request threw an error" -ForegroundColor Red
     Write-Host "    Error: $_" -ForegroundColor DarkGray
-    $results += @{ Name = "Reprints - get price"; Result = "FAIL"; Note = "Exception: $_" }
+    $results.Add(@{ Name = "Reprints - get price"; Result = "FAIL"; Note = "Exception: $_" })
 }
 
 # -------------------------------------------------------
@@ -231,8 +227,13 @@ Write-Host "=======================================" -ForegroundColor Cyan
 Write-Host "  SUMMARY" -ForegroundColor Cyan
 Write-Host "=======================================" -ForegroundColor Cyan
 
-$passed = ($results | Where-Object { $_.Result -eq "PASS" }).Count
-$failed = ($results | Where-Object { $_.Result -eq "FAIL" }).Count
+$total  = 0
+$passed = 0
+$failed = 0
+foreach ($r in $results) {
+    $total++
+    if ($r.Result -eq "PASS") { $passed++ } else { $failed++ }
+}
 
 foreach ($r in $results) {
     $color = if ($r.Result -eq "PASS") { "Green" } else { "Red" }
@@ -243,10 +244,10 @@ foreach ($r in $results) {
 }
 
 Write-Host ""
-Write-Host "  Passed: $passed / $($results.Count)" -ForegroundColor $(if ($failed -eq 0) { "Green" } else { "Yellow" })
+Write-Host "  Passed: $passed / $total" -ForegroundColor $(if ($failed -eq 0) { "Green" } else { "Yellow" })
 
 if ($failed -gt 0) {
-    Write-Host "  Failed: $failed / $($results.Count)" -ForegroundColor Red
+    Write-Host "  Failed: $failed / $total" -ForegroundColor Red
     Write-Host ""
     Write-Host "  Fix the failures above before deploying to PRTG." -ForegroundColor Red
 }
